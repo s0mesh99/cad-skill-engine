@@ -1,0 +1,18 @@
+# Core database & configuration
+supabase
+python-dotenv
+pyyaml
+
+# Engine A collection & parsing
+feedparser
+requests
+trafilatura
+beautifulsoup4
+rapidfuzz
+
+# Free-tier cloud AI (Gemini primary, Groq fallback)
+google-genai
+groq
+
+# Optional headless extraction for JS-only newsrooms (commented out to keep GitHub Actions fast)
+# crawl4ai

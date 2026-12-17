@@ -1,0 +1,15 @@
+# Environment & secrets
+.env
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# OS
+.DS_Store
+
+# Obsidian workspace state (keep app.json and .base files tracked)
+vault/.obsidian/workspace*.json
+!vault/.obsidian/app.json
+!*.base
