@@ -1,0 +1,66 @@
+filters:
+  or:
+  - file.inFolder("01_Drafts_Engine_A")
+  - file.inFolder("02_Plant_Dissections")
+properties:
+  file.name:
+    displayName: Draft
+  note.status:
+    displayName: Status
+  note.engine:
+    displayName: Engine
+  note.pillar:
+    displayName: Pillar
+  note.region:
+    displayName: Region
+  note.relevance_score:
+    displayName: Score
+  note.date:
+    displayName: Date
+views:
+- type: kanban
+  name: Editorial Kanban
+  groupBy:
+    property: note.status
+    direction: ASC
+  groupOrder:
+  - pending_review
+  - editing
+  - approved
+  - published
+  order:
+  - file.name
+  - note.engine
+  - note.pillar
+  - note.region
+  - note.relevance_score
+  - note.date
+- type: table
+  name: Engine A — Live Queue
+  filters:
+    and:
+    - note.engine == "Engine_A"
+  sort:
+  - property: note.date
+    direction: DESC
+  order:
+  - file.name
+  - note.status
+  - note.pillar
+  - note.region
+  - note.relevance_score
+  - note.date
+- type: table
+  name: Engine B — Plant Dissections
+  filters:
+    and:
+    - note.engine == "Engine_B"
+  sort:
+  - property: note.date
+    direction: DESC
+  order:
+  - file.name
+  - note.status
+  - note.pillar
+  - note.region
+  - note.date

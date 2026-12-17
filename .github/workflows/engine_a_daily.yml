@@ -1,0 +1,58 @@
+name: Engine A Daily Collect, Filter & Draft
+
+on:
+  schedule:
+    # 6:00 AM & 6:00 PM IST (UTC+05:30 -> 00:30 & 12:30 UTC)
+    - cron: '30 0,12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cad-skill-main-sync
+  cancel-in-progress: false
+
+jobs:
+  run-engine-a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Collect, filter, and draft Engine A packs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python scripts/collect.py --max-per-source 5
+          python scripts/filter.py --limit 25
+          python scripts/generate_content.py --engine a --limit-a 3
+
+      - name: Commit and sync vault changes
+        run: |
+          if [ -n "$(git status --porcelain cad-skill-engine/)" ]; then
+            git config user.name "cad-skill-bot"
+            git config user.email "cad-skill-bot@users.noreply.github.com"
+            git add cad-skill-engine/
+            git commit -m "Auto: Engine A daily drafts & digest"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No changes in cad-skill-engine/ to commit."
+          fi

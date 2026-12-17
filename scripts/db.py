@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -228,6 +229,136 @@ def get_next_queued_plant_nodes(limit: int = 2) -> list[dict[str, Any]]:
     return response.data or []
 
 
+def get_approved_articles(limit: int = 5) -> list[dict[str, Any]]:
+    """Fetch Engine A articles approved for drafting ordered by relevance and recency."""
+    client = get_client()
+    response = (
+        client.table("raw_articles")
+        .select("*")
+        .eq("triage_status", "approved_for_draft")
+        .order("relevance_score", desc=True)
+        .order("created_at", desc=True)
+        .limit(limit)
+        .execute()
+    )
+    return response.data or []
+
+
+def mark_article_drafted(article_id: str) -> None:
+    """Mark an Engine A article as drafted after generating its Content Pack."""
+    client = get_client()
+    client.table("raw_articles").update({"triage_status": "drafted"}).eq("id", article_id).execute()
+
+
+def mark_plant_node_drafted(node_id: str) -> None:
+    """Mark a plant_taxonomy node as drafted after Engine B generation."""
+    client = get_client()
+    client.table("plant_taxonomy").update({"status": "drafted"}).eq("id", node_id).execute()
+
+
+def get_plant_node_ancestry(node_id: str) -> list[dict[str, Any]]:
+    """Walk parent_id upward in plant_taxonomy and return [Level 1, ..., current node]."""
+    client = get_client()
+    chain: list[dict[str, Any]] = []
+    visited: set[str] = set()
+    current_id: str | None = node_id
+
+    while current_id and current_id not in visited:
+        visited.add(current_id)
+        rows = (
+            client.table("plant_taxonomy")
+            .select("*")
+            .eq("id", current_id)
+            .limit(1)
+            .execute()
+            .data
+            or []
+        )
+        if not rows:
+            break
+        node = rows[0]
+        chain.append(node)
+        parent = node.get("parent_id")
+        current_id = str(parent) if parent else None
+
+    chain.reverse()
+    return chain
+
+
+def get_article_entities(article_id: str) -> dict[str, list[str]]:
+    """Resolve entity_links for an article into company, tool, and plant node names."""
+    client = get_client()
+    links = (
+        client.table("entity_links")
+        .select("company_id, tool_id, plant_taxonomy_id")
+        .eq("article_id", article_id)
+        .execute()
+        .data
+        or []
+    )
+    company_ids = sorted({str(r["company_id"]) for r in links if r.get("company_id")})
+    tool_ids = sorted({str(r["tool_id"]) for r in links if r.get("tool_id")})
+    plant_ids = sorted({str(r["plant_taxonomy_id"]) for r in links if r.get("plant_taxonomy_id")})
+
+    companies: list[str] = []
+    if company_ids:
+        rows = client.table("companies").select("name").in_("id", company_ids).execute().data or []
+        companies = sorted({str(r["name"]) for r in rows if r.get("name")})
+
+    tools: list[str] = []
+    if tool_ids:
+        rows = client.table("tools").select("name").in_("id", tool_ids).execute().data or []
+        tools = sorted({str(r["name"]) for r in rows if r.get("name")})
+
+    plant_nodes: list[str] = []
+    if plant_ids:
+        rows = (
+            client.table("plant_taxonomy")
+            .select("node_name")
+            .in_("id", plant_ids)
+            .execute()
+            .data
+            or []
+        )
+        plant_nodes = sorted({str(r["node_name"]) for r in rows if r.get("node_name")})
+
+    return {
+        "companies": companies,
+        "tools": tools,
+        "plant_nodes": plant_nodes,
+    }
+
+
+def get_linked_articles_for_plant_node(
+    plant_taxonomy_id: str, limit: int = 3
+) -> list[dict[str, Any]]:
+    """Shared Knowledge Bridge: fetch recent Engine A articles linked to a plant node."""
+    client = get_client()
+    links = (
+        client.table("entity_links")
+        .select("article_id")
+        .eq("plant_taxonomy_id", plant_taxonomy_id)
+        .execute()
+        .data
+        or []
+    )
+    article_ids = sorted({str(r["article_id"]) for r in links if r.get("article_id")})
+    if not article_ids:
+        return []
+
+    articles = (
+        client.table("raw_articles")
+        .select("id, title, project_region, project_country, canonical_url, published_at")
+        .in_("id", article_ids)
+        .order("published_at", desc=True)
+        .limit(limit)
+        .execute()
+        .data
+        or []
+    )
+    return articles
+
+
 def save_content_draft(draft_dict: dict[str, Any]) -> list[dict[str, Any]]:
     """Upsert a generated content draft pack keyed on unique slug."""
     client = get_client()
@@ -237,6 +368,113 @@ def save_content_draft(draft_dict: dict[str, Any]) -> list[dict[str, Any]]:
         .execute()
     )
     return response.data or []
+
+
+def get_weekly_activity(days: int = 7) -> dict[str, Any]:
+    """Fetch weekly approved/drafted articles, Engine B drafts, and top linked entities."""
+    client = get_client()
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+
+    articles = (
+        client.table("raw_articles")
+        .select(
+            "id, title, pillar_id, project_region, project_country, "
+            "contractor_origin, relevance_score, canonical_url, published_at, created_at"
+        )
+        .in_("triage_status", ["approved_for_draft", "drafted"])
+        .gte("created_at", cutoff)
+        .order("relevance_score", desc=True)
+        .order("created_at", desc=True)
+        .execute()
+        .data
+        or []
+    )
+
+    engine_b_drafts = (
+        client.table("content_drafts")
+        .select("id, slug, pillar_id, region, vault_path, draft_json, created_at")
+        .eq("engine", "Engine_B")
+        .gte("created_at", cutoff)
+        .order("created_at", desc=True)
+        .execute()
+        .data
+        or []
+    )
+
+    links = (
+        client.table("entity_links")
+        .select("company_id, tool_id")
+        .gte("created_at", cutoff)
+        .execute()
+        .data
+        or []
+    )
+    company_counts = Counter(str(r["company_id"]) for r in links if r.get("company_id"))
+    tool_counts = Counter(str(r["tool_id"]) for r in links if r.get("tool_id"))
+
+    top_companies: list[str] = []
+    if company_counts:
+        top_cids = [cid for cid, _ in company_counts.most_common(10)]
+        rows = client.table("companies").select("id, name").in_("id", top_cids).execute().data or []
+        id_to_name = {str(r["id"]): str(r["name"]) for r in rows if r.get("name")}
+        top_companies = [id_to_name[cid] for cid in top_cids if cid in id_to_name]
+
+    top_tools: list[str] = []
+    if tool_counts:
+        top_tids = [tid for tid, _ in tool_counts.most_common(10)]
+        rows = client.table("tools").select("id, name").in_("id", top_tids).execute().data or []
+        id_to_name = {str(r["id"]): str(r["name"]) for r in rows if r.get("name")}
+        top_tools = [id_to_name[tid] for tid in top_tids if tid in id_to_name]
+
+    return {
+        "days": days,
+        "articles": articles,
+        "engine_b_drafts": engine_b_drafts,
+        "top_companies": top_companies,
+        "top_tools": top_tools,
+    }
+
+
+def prune_old_raw_markdown(days: int = 90) -> int:
+    """Clear raw_markdown older than `days` while preserving metadata, url_hash, and entity links."""
+    client = get_client()
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    response = (
+        client.table("raw_articles")
+        .update({"raw_markdown": None})
+        .lt("created_at", cutoff)
+        .not_.is_("raw_markdown", "null")
+        .execute()
+    )
+    return len(response.data or [])
+
+
+def export_all_tables(page_size: int = 1000) -> dict[str, list[dict[str, Any]]]:
+    """Paginate across all 7 tables in ALL_TABLES for complete JSON backups."""
+    client = get_client()
+    exported: dict[str, list[dict[str, Any]]] = {}
+
+    for table in ALL_TABLES:
+        rows_all: list[dict[str, Any]] = []
+        start = 0
+        while True:
+            end = start + page_size - 1
+            batch = (
+                client.table(table)
+                .select("*")
+                .order("created_at", desc=False)
+                .range(start, end)
+                .execute()
+                .data
+                or []
+            )
+            rows_all.extend(batch)
+            if len(batch) < page_size:
+                break
+            start += page_size
+        exported[table] = rows_all
+
+    return exported
 
 
 def _print_check_report() -> int:

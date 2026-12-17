@@ -9,6 +9,8 @@ import importlib.util
 import json
 import re
 import sys
+import time
+import warnings
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -18,7 +20,9 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 import feedparser
 import requests
 import trafilatura
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, MarkupResemblesLocatorWarning
+
+warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -553,6 +557,8 @@ def run_health_check(session: requests.Session, sources: list[dict[str, Any]]) -
             continue
 
         try:
+            if method == "gnews":
+                time.sleep(1.0)
             resp = session.get(url, timeout=DEFAULT_TIMEOUT)
             code = str(resp.status_code)
             if resp.status_code >= 400:

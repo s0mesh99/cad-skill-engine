@@ -4,7 +4,7 @@ This file is the root Antigravity rule file for `cad-skill-engine` and applies o
 
 ## 1. Project Overview: Dual-Engine Oil & Gas Automation
 
-**CAD SKILL** is a 100% Oil & Gas automated intelligence and content production system built around a dual-engine architecture backed by a shared Supabase PostgreSQL database (`entity_links` join table) and an Obsidian `/vault/` knowledge hub:
+**CAD SKILL** is a 100% Oil & Gas automated intelligence and content production system built around a dual-engine architecture backed by a shared Supabase PostgreSQL database (`entity_links` join table) and an Obsidian `cad-skill-engine/` knowledge hub:
 
 - **Engine A (Reactive / Event-Driven Intelligence):**
   - Collects, deduplicates, filters, and geo-tags live updates across four pillars:
@@ -40,7 +40,7 @@ All architecture, scripts, and workflows MUST operate at **$0/month** with zero 
 
 ## 3. Output Convention (Mandatory Obsidian YAML Frontmatter)
 
-Every generated Obsidian draft in `/vault/` MUST start with this exact YAML frontmatter schema so Obsidian **Bases** Kanban and Table views work automatically:
+Every generated Obsidian draft in `cad-skill-engine/` MUST start with this exact YAML frontmatter schema so Obsidian **Bases** Kanban and Table views work automatically:
 
 ```yaml
 ---
@@ -59,7 +59,7 @@ source_url: ""
 ---
 ```
 
-Approved items generate a synchronized 4-format Content Pack in one structured LLM call (`01_knowledge_brief.md`, `02_linkedin_carousel.md`, `03_short_post_thread.md`, `04_video_script_60s.md`), alongside daily briefings in `vault/00_Daily_Digests/YYYY-MM-DD.md`.
+Approved items generate a synchronized 4-format Content Pack in one structured LLM call (`01_knowledge_brief.md`, `02_linkedin_carousel.md`, `03_short_post_thread.md`, `04_video_script_60s.md`), alongside daily briefings in `cad-skill-engine/00_Daily_Digests/YYYY-MM-DD.md`.
 
 ---
 
@@ -73,4 +73,4 @@ Approved items generate a synchronized 4-format Content Pack in one structured L
 
 ## 5. Git Sync Safety Rule
 
-- Every GitHub Actions workflow that commits generated content or backups MUST run `git pull --rebase` before pushing to `/vault/` (or the repository) to prevent conflicts with Obsidian Git Sync edits.
+- Every GitHub Actions workflow that commits generated content or backups MUST run `git pull --rebase` before pushing to `cad-skill-engine/` (or the repository) to prevent conflicts with Obsidian Git Sync edits.

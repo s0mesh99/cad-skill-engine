@@ -10,6 +10,6 @@ __pycache__/
 .DS_Store
 
 # Obsidian workspace state (keep app.json and .base files tracked)
-vault/.obsidian/workspace*.json
-!vault/.obsidian/app.json
+cad-skill-engine/.obsidian/workspace*.json
+!cad-skill-engine/.obsidian/app.json
 !*.base

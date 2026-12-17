@@ -1,0 +1,55 @@
+name: Sunday Weekly Roundup, Prune & Backup
+
+on:
+  schedule:
+    # Sunday at 8:00 AM IST (UTC+05:30 -> 02:30 UTC)
+    - cron: '30 2 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cad-skill-main-sync
+  cancel-in-progress: false
+
+jobs:
+  run-sunday-maintenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run weekly roundup, 90-day prune, and gzip backup
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python scripts/weekly_rollup_backup.py
+
+      - name: Commit and sync vault and backup changes
+        run: |
+          if [ -n "$(git status --porcelain cad-skill-engine/ backups/)" ]; then
+            git config user.name "cad-skill-bot"
+            git config user.email "cad-skill-bot@users.noreply.github.com"
+            git add cad-skill-engine/ backups/
+            git commit -m "Auto: Sunday weekly roundup & Supabase backup"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No changes in cad-skill-engine/ or backups/ to commit."
+          fi
