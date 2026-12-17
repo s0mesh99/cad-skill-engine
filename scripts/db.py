@@ -78,15 +78,22 @@ def get_active_sources() -> list[dict[str, Any]]:
     return response.data or []
 
 
-def upsert_raw_article(article_dict: dict[str, Any]) -> list[dict[str, Any]]:
-    """Insert or ignore a raw article deduplicated by canonical url_hash."""
+def mark_source_fetched(source_id: str) -> None:
+    """Update sources.last_fetched_at to the current UTC ISO timestamp."""
+    client = get_client()
+    now_iso = datetime.now(timezone.utc).isoformat()
+    client.table("sources").update({"last_fetched_at": now_iso}).eq("id", source_id).execute()
+
+
+def upsert_raw_article(article_dict: dict[str, Any]) -> bool:
+    """Insert a raw article deduplicated by url_hash; return True if newly inserted."""
     client = get_client()
     response = (
         client.table("raw_articles")
         .upsert(article_dict, on_conflict="url_hash", ignore_duplicates=True)
         .execute()
     )
-    return response.data or []
+    return bool(response.data)
 
 
 def get_recent_titles(days: int = 7) -> list[dict[str, Any]]:
