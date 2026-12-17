@@ -237,7 +237,7 @@ def collect_rss(
     feed = feedparser.parse(resp.content)
 
     records: list[dict[str, Any]] = []
-    for entry in feed.entries:
+    for entry in feed.entries[:40]:
         if len(records) >= max_per_source:
             break
         published_dt = parse_entry_datetime(entry)
@@ -274,7 +274,7 @@ def collect_youtube(
     channel_name = strip_html_to_text(str(feed.feed.get("title") or source["name"]))
 
     records: list[dict[str, Any]] = []
-    for entry in feed.entries:
+    for entry in feed.entries[:40]:
         if len(records) >= max_per_source:
             break
         published_dt = parse_entry_datetime(entry)
@@ -329,7 +329,7 @@ def collect_gnews(
     feed = feedparser.parse(resp.content)
 
     records: list[dict[str, Any]] = []
-    for entry in feed.entries:
+    for entry in feed.entries[:40]:
         if len(records) >= max_per_source:
             break
         published_dt = parse_entry_datetime(entry)
@@ -356,13 +356,11 @@ def collect_gnews(
             summary_text = strip_html_to_text(_entry_summary_html(entry))
             pub_str = published_dt.strftime("%Y-%m-%d") if published_dt else "Unknown"
             lines = [f"# {title}", ""]
-            if publisher:
-                lines.append(f"- **Publisher:** {publisher}")
+            lines.append(f"- **Publisher:** {publisher or 'Google News Aggregator'}")
             lines.append(f"- **Published:** {pub_str}")
+            lines.append(f"- **Source Feed:** {source['name']}")
             if summary_text and summary_text != title:
                 lines.append(f"\n{summary_text}")
-            else:
-                lines.append(f"\nSource feed: {source['name']}")
             markdown = "\n".join(lines)
 
         record = _build_record(source, target_url, title, published_dt, markdown)

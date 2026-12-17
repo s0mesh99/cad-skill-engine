@@ -102,12 +102,116 @@ def get_recent_titles(days: int = 7) -> list[dict[str, Any]]:
     cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
     response = (
         client.table("raw_articles")
-        .select("id, title, url_hash, canonical_url, published_at, created_at")
+        .select("id, title, url_hash, canonical_url, published_at, created_at, triage_status")
         .gte("created_at", cutoff)
         .order("created_at", desc=True)
         .execute()
     )
     return response.data or []
+
+
+def get_unfiltered_articles(limit: int = 50) -> list[dict[str, Any]]:
+    """Fetch raw_articles pending triage ordered oldest-first."""
+    client = get_client()
+    response = (
+        client.table("raw_articles")
+        .select("*")
+        .eq("triage_status", "new")
+        .order("created_at", desc=False)
+        .limit(limit)
+        .execute()
+    )
+    return response.data or []
+
+
+def update_article_triage(article_id: str, updates: dict[str, Any]) -> None:
+    """Update triage classification, geo fields, relevance score, and JSON payload."""
+    client = get_client()
+    client.table("raw_articles").update(updates).eq("id", article_id).execute()
+
+
+def get_reference_lookups() -> dict[str, list[dict[str, Any]]]:
+    """Load companies, tools, and plant_taxonomy registries for entity cross-linking."""
+    client = get_client()
+    companies = (
+        client.table("companies")
+        .select("id, name, category")
+        .order("name", desc=False)
+        .execute()
+        .data
+        or []
+    )
+    tools = (
+        client.table("tools")
+        .select("id, name, legacy_names")
+        .order("name", desc=False)
+        .execute()
+        .data
+        or []
+    )
+    plant_taxonomy = (
+        client.table("plant_taxonomy")
+        .select("id, slug, node_name, level, segment")
+        .order("sequence_order", desc=False)
+        .execute()
+        .data
+        or []
+    )
+    return {
+        "companies": companies,
+        "tools": tools,
+        "plant_taxonomy": plant_taxonomy,
+    }
+
+
+def insert_entity_links(links: list[dict[str, Any]]) -> int:
+    """Bulk-insert non-duplicate entity_links rows and return count inserted."""
+    if not links:
+        return 0
+
+    client = get_client()
+    article_ids = sorted({str(link["article_id"]) for link in links if link.get("article_id")})
+    existing_keys: set[tuple[Any, Any, Any, Any, Any]] = set()
+
+    if article_ids:
+        existing_rows = (
+            client.table("entity_links")
+            .select("article_id, company_id, tool_id, plant_taxonomy_id, region")
+            .in_("article_id", article_ids)
+            .execute()
+            .data
+            or []
+        )
+        for row in existing_rows:
+            existing_keys.add(
+                (
+                    row.get("article_id"),
+                    row.get("company_id"),
+                    row.get("tool_id"),
+                    row.get("plant_taxonomy_id"),
+                    row.get("region"),
+                )
+            )
+
+    deduped: list[dict[str, Any]] = []
+    for link in links:
+        key = (
+            link.get("article_id"),
+            link.get("company_id"),
+            link.get("tool_id"),
+            link.get("plant_taxonomy_id"),
+            link.get("region"),
+        )
+        if key in existing_keys:
+            continue
+        existing_keys.add(key)
+        deduped.append(link)
+
+    if not deduped:
+        return 0
+
+    response = client.table("entity_links").insert(deduped).execute()
+    return len(response.data or deduped)
 
 
 def get_next_queued_plant_nodes(limit: int = 2) -> list[dict[str, Any]]:

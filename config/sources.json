@@ -1,47 +1,7 @@
 [
   {
-    "name": "Autodesk AutoCAD Blog",
-    "feed_url": "https://www.autodesk.com/blogs/autocad/feed/",
-    "pillar_id": "1_OG_TOOLS",
-    "region": "GLOBAL",
-    "fetch_method": "rss",
-    "active": true
-  },
-  {
-    "name": "Autodesk Plant & Process Design Blog",
-    "feed_url": "https://www.autodesk.com/blogs/aec/feed/",
-    "pillar_id": "1_OG_TOOLS",
-    "region": "GLOBAL",
-    "fetch_method": "rss",
-    "active": true
-  },
-  {
-    "name": "Bentley Systems Newsroom",
-    "feed_url": "https://www.bentley.com/news/feed/",
-    "pillar_id": "1_OG_TOOLS",
-    "region": "GLOBAL",
-    "fetch_method": "rss",
-    "active": true
-  },
-  {
-    "name": "Octave (Hexagon PPM) Press & Newsroom",
-    "feed_url": "https://hexagon.com/company/newsroom",
-    "pillar_id": "1_OG_TOOLS",
-    "region": "GLOBAL",
-    "fetch_method": "html",
-    "active": true
-  },
-  {
     "name": "AVEVA Newsroom & Press Releases",
     "feed_url": "https://www.aveva.com/en/about/news/",
-    "pillar_id": "1_OG_TOOLS",
-    "region": "GLOBAL",
-    "fetch_method": "html",
-    "active": true
-  },
-  {
-    "name": "AspenTech Press Releases",
-    "feed_url": "https://www.aspentech.com/en/about-aspen-technology/press-releases",
     "pillar_id": "1_OG_TOOLS",
     "region": "GLOBAL",
     "fetch_method": "html",
@@ -56,40 +16,48 @@
     "active": true
   },
   {
-    "name": "DNV Oil & Gas Digital Insights",
-    "feed_url": "https://www.dnv.com/oilgas/news/",
+    "name": "Google News: Autodesk AutoCAD / Plant 3D / Navisworks / Forma (O&G & AI)",
+    "feed_url": "https://news.google.com/rss/search?q=(Autodesk+OR+AutoCAD+OR+%22Plant+3D%22+OR+Navisworks+OR+%22Autodesk+Forma%22)+AND+(%22oil+and+gas%22+OR+EPC+OR+plant+OR+AI+OR+CAD+OR+BIM)+when:14d&hl=en-US&gl=US&ceid=US:en",
     "pillar_id": "1_OG_TOOLS",
-    "region": "EUROPE_NORTH_SEA",
-    "fetch_method": "html",
+    "region": "GLOBAL",
+    "fetch_method": "gnews",
     "active": true
   },
   {
-    "name": "Ansys Engineering Simulation Blog",
-    "feed_url": "https://www.ansys.com/blog/rss",
+    "name": "Google News: Bentley OpenPlant / STAAD.Pro / SACS / MicroStation (O&G)",
+    "feed_url": "https://news.google.com/rss/search?q=(%22Bentley+Systems%22+OR+OpenPlant+OR+STAAD.Pro+OR+%22Bentley+SACS%22+OR+MicroStation)+AND+(oil+OR+gas+OR+offshore+OR+EPC+OR+plant+OR+infrastructure)+when:14d&hl=en-US&gl=US&ceid=US:en",
     "pillar_id": "1_OG_TOOLS",
     "region": "GLOBAL",
-    "fetch_method": "rss",
+    "fetch_method": "gnews",
     "active": true
   },
   {
-    "name": "AVEVA YouTube Channel",
-    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCf3Q6kY1yL2H7N2dB6vH0Zg",
+    "name": "Google News: Octave / Hexagon Smart 3D / SP3D / CAESAR II / PV Elite",
+    "feed_url": "https://news.google.com/rss/search?q=(%22Hexagon+PPM%22+OR+Octave+OR+%22Smart+3D%22+OR+SP3D+OR+%22CAESAR+II%22+OR+%22PV+Elite%22+OR+CADWorx)+AND+(oil+OR+gas+OR+EPC+OR+piping+OR+plant+OR+digital+twin)+when:14d&hl=en-US&gl=US&ceid=US:en",
     "pillar_id": "1_OG_TOOLS",
     "region": "GLOBAL",
-    "fetch_method": "youtube",
+    "fetch_method": "gnews",
     "active": true
   },
   {
-    "name": "Bentley Systems YouTube Channel",
-    "feed_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkF3p0rB2nO5wZ2f4H8k8Xg",
+    "name": "Google News: AspenTech HYSYS / SLB PIPESIM / OLGA / DNV Phast / Ansys",
+    "feed_url": "https://news.google.com/rss/search?q=(AspenTech+OR+HYSYS+OR+PIPESIM+OR+OLGA+OR+%22DNV+Phast%22+OR+Ansys)+AND+(oil+OR+gas+OR+refinery+OR+LNG+OR+offshore+OR+simulation)+when:14d&hl=en-US&gl=US&ceid=US:en",
     "pillar_id": "1_OG_TOOLS",
     "region": "GLOBAL",
-    "fetch_method": "youtube",
+    "fetch_method": "gnews",
+    "active": true
+  },
+  {
+    "name": "Google News: O&G Journal / Hydrocarbon Processing / Offshore Mag EPC & Tools",
+    "feed_url": "https://news.google.com/rss/search?q=(site:ogj.com+OR+site:hydrocarbonprocessing.com+OR+site:offshore-mag.com)+AND+(EPC+OR+FEED+OR+digital+OR+CAD+OR+simulation+OR+refinery+OR+LNG+OR+offshore)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "1_OG_TOOLS",
+    "region": "GLOBAL",
+    "fetch_method": "gnews",
     "active": true
   },
   {
     "name": "Google News: O&G CAD & 3D Plant Design (SP3D / E3D / OpenPlant / CAESAR II)",
-    "feed_url": "https://news.google.com/rss/search?q=(%22AVEVA+E3D%22+OR+%22Smart+3D%22+OR+%22SP3D%22+OR+%22Octave+Forte%22+OR+%22CAESAR+II%22+OR+%22OpenPlant%22+OR+%22HYSYS%22)+AND+(oil+OR+gas+OR+EPC+OR+refinery+OR+LNG)&hl=en-US&gl=US&ceid=US:en",
+    "feed_url": "https://news.google.com/rss/search?q=(%22AVEVA+E3D%22+OR+%22Smart+3D%22+OR+%22SP3D%22+OR+%22Octave+Forte%22+OR+%22CAESAR+II%22+OR+%22OpenPlant%22+OR+%22HYSYS%22)+AND+(oil+OR+gas+OR+EPC+OR+refinery+OR+LNG)+when:14d&hl=en-US&gl=US&ceid=US:en",
     "pillar_id": "1_OG_TOOLS",
     "region": "GLOBAL",
     "fetch_method": "gnews",
@@ -97,18 +65,10 @@
   },
   {
     "name": "Google News: O&G Digital Twin & AI Engineering Automation",
-    "feed_url": "https://news.google.com/rss/search?q=(%22digital+twin%22+OR+%22P%26ID%22+OR+%22process+simulation%22+OR+%22engineering+software%22)+AND+(%22oil+and+gas%22+OR+refinery+OR+offshore+OR+petrochemical)&hl=en-US&gl=US&ceid=US:en",
+    "feed_url": "https://news.google.com/rss/search?q=(%22digital+twin%22+OR+%22P%26ID%22+OR+%22process+simulation%22+OR+%22engineering+software%22)+AND+(%22oil+and+gas%22+OR+refinery+OR+offshore+OR+petrochemical)+when:14d&hl=en-US&gl=US&ceid=US:en",
     "pillar_id": "1_OG_TOOLS",
     "region": "GLOBAL",
     "fetch_method": "gnews",
-    "active": true
-  },
-  {
-    "name": "Oil & Gas Journal RSS",
-    "feed_url": "https://www.ogj.com/rss",
-    "pillar_id": "4_OG_BUSINESS_GEO",
-    "region": "AMERICAS",
-    "fetch_method": "rss",
     "active": true
   },
   {
@@ -116,14 +76,6 @@
     "feed_url": "https://www.oedigital.com/rss",
     "pillar_id": "2_TIER1_EPC",
     "region": "EUROPE_NORTH_SEA",
-    "fetch_method": "rss",
-    "active": true
-  },
-  {
-    "name": "World Oil RSS",
-    "feed_url": "https://www.worldoil.com/rss/",
-    "pillar_id": "4_OG_BUSINESS_GEO",
-    "region": "AMERICAS",
     "fetch_method": "rss",
     "active": true
   },
@@ -144,130 +96,10 @@
     "active": true
   },
   {
-    "name": "Energy Voice News RSS",
-    "feed_url": "https://www.energyvoice.com/feed/",
-    "pillar_id": "4_OG_BUSINESS_GEO",
-    "region": "EUROPE_NORTH_SEA",
-    "fetch_method": "rss",
-    "active": true
-  },
-  {
-    "name": "Offshore Magazine RSS",
-    "feed_url": "https://www.offshore-mag.com/rss",
-    "pillar_id": "2_TIER1_EPC",
-    "region": "AMERICAS",
-    "fetch_method": "rss",
-    "active": true
-  },
-  {
-    "name": "Hydrocarbon Processing RSS",
-    "feed_url": "https://www.hydrocarbonprocessing.com/rss/",
-    "pillar_id": "2_TIER1_EPC",
-    "region": "GLOBAL",
-    "fetch_method": "rss",
-    "active": true
-  },
-  {
     "name": "Pipeline & Gas Journal RSS",
     "feed_url": "https://pgjonline.com/rss",
     "pillar_id": "4_OG_BUSINESS_GEO",
     "region": "AMERICAS",
-    "fetch_method": "rss",
-    "active": true
-  },
-  {
-    "name": "Google News: Tier-1 EPC Digital Twin, CAD & Modularization",
-    "feed_url": "https://news.google.com/rss/search?q=(Bechtel+OR+Fluor+OR+%22Technip+Energies%22+OR+Saipem+OR+McDermott+OR+%22Samsung+E%26A%22+OR+JGC)+AND+(%22digital+twin%22+OR+modularization+OR+AVEVA+OR+Hexagon+OR+Autodesk+OR+AI+OR+EPC)&hl=en-US&gl=US&ceid=US:en",
-    "pillar_id": "2_TIER1_EPC",
-    "region": "GLOBAL",
-    "fetch_method": "gnews",
-    "active": true
-  },
-  {
-    "name": "Google News: Tier-1 EPC Offshore FPSO & LNG Execution",
-    "feed_url": "https://news.google.com/rss/search?q=(Saipem+OR+McDermott+OR+%22Technip+Energies%22+OR+Chiyoda+OR+JGC+OR+%22T%C3%A9cnicas+Reunidas%22+OR+Tecnimont)+AND+(FPSO+OR+LNG+OR+FLNG+OR+offshore+OR+EPC+contract)&hl=en-US&gl=US&ceid=US:en",
-    "pillar_id": "2_TIER1_EPC",
-    "region": "GLOBAL",
-    "fetch_method": "gnews",
-    "active": true
-  },
-  {
-    "name": "Google News: Pure Design FEED & PMC Awards (Worley / Wood / KBR / Kent)",
-    "feed_url": "https://news.google.com/rss/search?q=(Worley+OR+%22John+Wood%22+OR+KBR+OR+%22Kent+plc%22+OR+AtkinsR%C3%A9alis+OR+%22Aker+Solutions%22)+AND+(FEED+OR+%22Pre-FEED%22+OR+PMC+OR+engineering+contract)+AND+(oil+OR+gas+OR+LNG+OR+refinery+OR+offshore)&hl=en-US&gl=US&ceid=US:en",
-    "pillar_id": "3_PURE_DESIGN",
-    "region": "GLOBAL",
-    "fetch_method": "gnews",
-    "active": true
-  },
-  {
-    "name": "Google News: Global Engineering Workshare & Design Firms (EIL / Jacobs / LTTS)",
-    "feed_url": "https://news.google.com/rss/search?q=(%22Engineers+India%22+OR+EIL+OR+Jacobs+OR+LTTS+OR+%22QuEST+Global%22+OR+Worley)+AND+(FEED+OR+%22detailed+engineering%22+OR+PMC+OR+petrochemical+OR+refinery+OR+gas)&hl=en-US&gl=US&ceid=US:en",
-    "pillar_id": "3_PURE_DESIGN",
-    "region": "ASIA_PACIFIC",
-    "fetch_method": "gnews",
-    "active": true
-  },
-  {
-    "name": "Google News: Middle East EPC & Gas/Offshore Awards (Aramco / ADNOC / QatarEnergy)",
-    "feed_url": "https://news.google.com/rss/search?q=(Aramco+OR+ADNOC+OR+QatarEnergy+OR+KOC+OR+OQ)+AND+(%22L%26T%22+OR+Saipem+OR+%22Technip+Energies%22+OR+%22NMDC+Energy%22+OR+%22Samsung+E%26A%22+OR+McDermott)+AND+(EPC+OR+FEED+OR+award+OR+gas+OR+offshore)&hl=en-US&gl=US&ceid=US:en",
-    "pillar_id": "4_OG_BUSINESS_GEO",
-    "region": "MIDDLE_EAST",
-    "fetch_method": "gnews",
-    "active": true
-  },
-  {
-    "name": "Google News: Middle East Pure Design & FEED Contracts",
-    "feed_url": "https://news.google.com/rss/search?q=(Aramco+OR+ADNOC+OR+QatarEnergy)+AND+(Worley+OR+Wood+OR+KBR+OR+Kent+OR+SLB)+AND+(FEED+OR+PMC+OR+engineering+OR+gas+OR+petrochemical)&hl=en-US&gl=US&ceid=US:en",
-    "pillar_id": "3_PURE_DESIGN",
-    "region": "MIDDLE_EAST",
-    "fetch_method": "gnews",
-    "active": true
-  },
-  {
-    "name": "Google News: Asia-Pacific EPC & Refining/LNG (ONGC / IOCL / Reliance / Petronas)",
-    "feed_url": "https://news.google.com/rss/search?q=(ONGC+OR+IOCL+OR+Reliance+OR+Petronas+OR+Woodside+OR+INPEX)+AND+(EIL+OR+JGC+OR+Chiyoda+OR+%22Hyundai+Engineering%22+OR+Worley+OR+%22L%26T%22)+AND+(EPC+OR+FEED+OR+refinery+OR+LNG+OR+petrochemical)&hl=en-US&gl=US&ceid=US:en",
-    "pillar_id": "4_OG_BUSINESS_GEO",
-    "region": "ASIA_PACIFIC",
-    "fetch_method": "gnews",
-    "active": true
-  },
-  {
-    "name": "Google News: India Oil & Gas EPC & Refinery Expansion",
-    "feed_url": "https://news.google.com/rss/search?q=(ONGC+OR+IOCL+OR+BPCL+OR+HPCL+OR+GAIL+OR+Reliance)+AND+(refinery+OR+petrochemical+OR+pipeline+OR+EPC+OR+FEED+OR+EIL)&hl=en-US&gl=US&ceid=US:en",
-    "pillar_id": "4_OG_BUSINESS_GEO",
-    "region": "ASIA_PACIFIC",
-    "fetch_method": "gnews",
-    "active": true
-  },
-  {
-    "name": "Google News: Americas LNG, USGC & Offshore FIDs/EPC",
-    "feed_url": "https://news.google.com/rss/search?q=(ExxonMobil+OR+Chevron+OR+Petrobras+OR+%22Venture+Global%22+OR+Cheniere)+AND+(Bechtel+OR+Fluor+OR+McDermott+OR+Technip+OR+Saipem+OR+Worley)+AND+(LNG+OR+FPSO+OR+FID+OR+EPC+OR+FEED)&hl=en-US&gl=US&ceid=US:en",
-    "pillar_id": "4_OG_BUSINESS_GEO",
-    "region": "AMERICAS",
-    "fetch_method": "gnews",
-    "active": true
-  },
-  {
-    "name": "Google News: Europe & North Sea Offshore EPC & FEED",
-    "feed_url": "https://news.google.com/rss/search?q=(Equinor+OR+Shell+OR+bp+OR+TotalEnergies+OR+Eni)+AND+(%22North+Sea%22+OR+Norway+OR+UKCS)+AND+(%22Aker+Solutions%22+OR+Wood+OR+Worley+OR+Saipem+OR+Subsea+OR+FEED+OR+EPC)&hl=en-US&gl=US&ceid=US:en",
-    "pillar_id": "4_OG_BUSINESS_GEO",
-    "region": "EUROPE_NORTH_SEA",
-    "fetch_method": "gnews",
-    "active": true
-  },
-  {
-    "name": "Google News: Africa Oil, Gas, LNG & FPSO Awards",
-    "feed_url": "https://news.google.com/rss/search?q=(Sonatrach+OR+NNPC+OR+TotalEnergies+OR+Eni+OR+ExxonMobil)+AND+(Nigeria+OR+Angola+OR+Mozambique+OR+Namibia+OR+Algeria+OR+Egypt)+AND+(FPSO+OR+LNG+OR+EPC+OR+FEED+OR+pipeline)&hl=en-US&gl=US&ceid=US:en",
-    "pillar_id": "4_OG_BUSINESS_GEO",
-    "region": "AFRICA",
-    "fetch_method": "gnews",
-    "active": true
-  },
-  {
-    "name": "Africa Oil+Gas Report",
-    "feed_url": "https://africaoilgasreport.com/feed/",
-    "pillar_id": "4_OG_BUSINESS_GEO",
-    "region": "AFRICA",
     "fetch_method": "rss",
     "active": true
   },
@@ -288,17 +120,105 @@
     "active": true
   },
   {
-    "name": "Google News: Global LSTK vs Reimbursable EPC Contracting & M&A",
-    "feed_url": "https://news.google.com/rss/search?q=(LSTK+OR+%22lump+sum+turnkey%22+OR+reimbursable+OR+backlog+OR+FID)+AND+(EPC+OR+FEED)+AND+(%22oil+and+gas%22+OR+LNG+OR+refinery+OR+petrochemical)&hl=en-US&gl=US&ceid=US:en",
-    "pillar_id": "4_OG_BUSINESS_GEO",
+    "name": "Google News: Tier-1 EPC Digital Twin, CAD & Modularization",
+    "feed_url": "https://news.google.com/rss/search?q=(Bechtel+OR+Fluor+OR+%22Technip+Energies%22+OR+Saipem+OR+McDermott+OR+%22Samsung+E%26A%22+OR+JGC)+AND+(%22digital+twin%22+OR+modularization+OR+AVEVA+OR+Hexagon+OR+Autodesk+OR+AI+OR+EPC)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "2_TIER1_EPC",
+    "region": "GLOBAL",
+    "fetch_method": "gnews",
+    "active": true
+  },
+  {
+    "name": "Google News: Tier-1 EPC Offshore FPSO & LNG Execution",
+    "feed_url": "https://news.google.com/rss/search?q=(Saipem+OR+McDermott+OR+%22Technip+Energies%22+OR+Chiyoda+OR+JGC+OR+%22T%C3%A9cnicas+Reunidas%22+OR+Tecnimont)+AND+(FPSO+OR+LNG+OR+FLNG+OR+offshore+OR+EPC+contract)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "2_TIER1_EPC",
     "region": "GLOBAL",
     "fetch_method": "gnews",
     "active": true
   },
   {
     "name": "Google News: Tier-1 EPC Petrochemical & Refinery Megaprojects",
-    "feed_url": "https://news.google.com/rss/search?q=(%22Samsung+E%26A%22+OR+Hyundai+OR+Tecnimont+OR+%22T%C3%A9cnicas+Reunidas%22+OR+%22L%26T+Energy%22+OR+Fluor)+AND+(cracker+OR+ethylene+OR+ammonia+OR+refinery+OR+petrochemical)+AND+(EPC+OR+award)&hl=en-US&gl=US&ceid=US:en",
+    "feed_url": "https://news.google.com/rss/search?q=(%22Samsung+E%26A%22+OR+Hyundai+OR+Tecnimont+OR+%22T%C3%A9cnicas+Reunidas%22+OR+%22L%26T+Energy%22+OR+Fluor)+AND+(cracker+OR+ethylene+OR+ammonia+OR+refinery+OR+petrochemical)+AND+(EPC+OR+award)+when:14d&hl=en-US&gl=US&ceid=US:en",
     "pillar_id": "2_TIER1_EPC",
+    "region": "GLOBAL",
+    "fetch_method": "gnews",
+    "active": true
+  },
+  {
+    "name": "Google News: Pure Design FEED & PMC Awards (Worley / Wood / KBR / Kent)",
+    "feed_url": "https://news.google.com/rss/search?q=(Worley+OR+%22John+Wood%22+OR+KBR+OR+%22Kent+plc%22+OR+AtkinsR%C3%A9alis+OR+%22Aker+Solutions%22)+AND+(FEED+OR+%22Pre-FEED%22+OR+PMC+OR+engineering+contract)+AND+(oil+OR+gas+OR+LNG+OR+refinery+OR+offshore)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "3_PURE_DESIGN",
+    "region": "GLOBAL",
+    "fetch_method": "gnews",
+    "active": true
+  },
+  {
+    "name": "Google News: Global Engineering Workshare & Design Firms (EIL / Jacobs / LTTS)",
+    "feed_url": "https://news.google.com/rss/search?q=(%22Engineers+India%22+OR+EIL+OR+Jacobs+OR+LTTS+OR+%22QuEST+Global%22+OR+Worley)+AND+(FEED+OR+%22detailed+engineering%22+OR+PMC+OR+petrochemical+OR+refinery+OR+gas)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "3_PURE_DESIGN",
+    "region": "ASIA_PACIFIC",
+    "fetch_method": "gnews",
+    "active": true
+  },
+  {
+    "name": "Google News: Middle East Pure Design & FEED Contracts",
+    "feed_url": "https://news.google.com/rss/search?q=(Aramco+OR+ADNOC+OR+QatarEnergy)+AND+(Worley+OR+Wood+OR+KBR+OR+Kent+OR+SLB)+AND+(FEED+OR+PMC+OR+engineering+OR+gas+OR+petrochemical)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "3_PURE_DESIGN",
+    "region": "MIDDLE_EAST",
+    "fetch_method": "gnews",
+    "active": true
+  },
+  {
+    "name": "Google News: Middle East EPC & Gas/Offshore Awards (Aramco / ADNOC / QatarEnergy)",
+    "feed_url": "https://news.google.com/rss/search?q=(Aramco+OR+ADNOC+OR+QatarEnergy+OR+KOC+OR+OQ)+AND+(%22L%26T%22+OR+Saipem+OR+%22Technip+Energies%22+OR+%22NMDC+Energy%22+OR+%22Samsung+E%26A%22+OR+McDermott)+AND+(EPC+OR+FEED+OR+award+OR+gas+OR+offshore)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "4_OG_BUSINESS_GEO",
+    "region": "MIDDLE_EAST",
+    "fetch_method": "gnews",
+    "active": true
+  },
+  {
+    "name": "Google News: Asia-Pacific EPC & Refining/LNG (ONGC / IOCL / Reliance / Petronas)",
+    "feed_url": "https://news.google.com/rss/search?q=(ONGC+OR+IOCL+OR+Reliance+OR+Petronas+OR+Woodside+OR+INPEX)+AND+(EIL+OR+JGC+OR+Chiyoda+OR+%22Hyundai+Engineering%22+OR+Worley+OR+%22L%26T%22)+AND+(EPC+OR+FEED+OR+refinery+OR+LNG+OR+petrochemical)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "4_OG_BUSINESS_GEO",
+    "region": "ASIA_PACIFIC",
+    "fetch_method": "gnews",
+    "active": true
+  },
+  {
+    "name": "Google News: India Oil & Gas EPC & Refinery Expansion",
+    "feed_url": "https://news.google.com/rss/search?q=(ONGC+OR+IOCL+OR+BPCL+OR+HPCL+OR+GAIL+OR+Reliance)+AND+(refinery+OR+petrochemical+OR+pipeline+OR+EPC+OR+FEED+OR+EIL)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "4_OG_BUSINESS_GEO",
+    "region": "ASIA_PACIFIC",
+    "fetch_method": "gnews",
+    "active": true
+  },
+  {
+    "name": "Google News: Americas LNG, USGC & Offshore FIDs/EPC",
+    "feed_url": "https://news.google.com/rss/search?q=(ExxonMobil+OR+Chevron+OR+Petrobras+OR+%22Venture+Global%22+OR+Cheniere)+AND+(Bechtel+OR+Fluor+OR+McDermott+OR+Technip+OR+Saipem+OR+Worley)+AND+(LNG+OR+FPSO+OR+FID+OR+EPC+OR+FEED)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "4_OG_BUSINESS_GEO",
+    "region": "AMERICAS",
+    "fetch_method": "gnews",
+    "active": true
+  },
+  {
+    "name": "Google News: Europe & North Sea Offshore EPC & FEED",
+    "feed_url": "https://news.google.com/rss/search?q=(Equinor+OR+Shell+OR+bp+OR+TotalEnergies+OR+Eni)+AND+(%22North+Sea%22+OR+Norway+OR+UKCS)+AND+(%22Aker+Solutions%22+OR+Wood+OR+Worley+OR+Saipem+OR+Subsea+OR+FEED+OR+EPC)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "4_OG_BUSINESS_GEO",
+    "region": "EUROPE_NORTH_SEA",
+    "fetch_method": "gnews",
+    "active": true
+  },
+  {
+    "name": "Google News: Africa Oil, Gas, LNG & FPSO Awards",
+    "feed_url": "https://news.google.com/rss/search?q=(Sonatrach+OR+NNPC+OR+TotalEnergies+OR+Eni+OR+ExxonMobil)+AND+(Nigeria+OR+Angola+OR+Mozambique+OR+Namibia+OR+Algeria+OR+Egypt)+AND+(FPSO+OR+LNG+OR+EPC+OR+FEED+OR+pipeline)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "4_OG_BUSINESS_GEO",
+    "region": "AFRICA",
+    "fetch_method": "gnews",
+    "active": true
+  },
+  {
+    "name": "Google News: Global LSTK vs Reimbursable EPC Contracting & M&A",
+    "feed_url": "https://news.google.com/rss/search?q=(LSTK+OR+%22lump+sum+turnkey%22+OR+reimbursable+OR+backlog+OR+FID)+AND+(EPC+OR+FEED)+AND+(%22oil+and+gas%22+OR+LNG+OR+refinery+OR+petrochemical)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "4_OG_BUSINESS_GEO",
     "region": "GLOBAL",
     "fetch_method": "gnews",
     "active": true

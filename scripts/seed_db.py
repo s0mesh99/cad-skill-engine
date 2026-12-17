@@ -175,11 +175,23 @@ def load_and_validate_taxonomy(csv_path: Path = TAXONOMY_CSV_PATH) -> list[dict[
 
 
 def seed_sources(client: Client) -> int:
-    """Upsert Engine A sources from config/sources.json on unique feed_url."""
+    """Upsert Engine A sources from config/sources.json and deactivate removed feeds."""
     with SOURCES_PATH.open("r", encoding="utf-8") as handle:
         sources = json.load(handle)
 
     response = client.table("sources").upsert(sources, on_conflict="feed_url").execute()
+
+    active_urls = {src["feed_url"] for src in sources}
+    existing = client.table("sources").select("id, feed_url, active").execute().data or []
+    stale_ids = [
+        row["id"]
+        for row in existing
+        if row.get("active") and row.get("feed_url") not in active_urls
+    ]
+    if stale_ids:
+        client.table("sources").update({"active": False}).in_("id", stale_ids).execute()
+        print(f"[INFO] Deactivated {len(stale_ids)} stale source(s) no longer in config/sources.json.")
+
     return len(response.data or sources)
 
 
