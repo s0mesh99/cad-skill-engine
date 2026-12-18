@@ -2,7 +2,12 @@
 title: Upstream Exploration & Production — 5-Lens EPC & 3D CAD Breakdown
 date: '2026-12-17'
 engine: Engine_B
+track: PLANT_DISSECTION
+sub_category: UPSTREAM_SERIES
 pillar: 5_PLANT_DISSECTION
+format_type: full_pack
+big_news: false
+series: ''
 region: GLOBAL
 country: ''
 relevance_score: 9

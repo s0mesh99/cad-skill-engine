@@ -141,6 +141,11 @@ def run_weekly_maintenance(
 
             record = {
                 "engine": "Weekly_Roundup",
+                "track": "BUSINESS",
+                "sub_category": "MARKET_SHIFT",
+                "format_type": "full_pack",
+                "big_news": True,
+                "series": "",
                 "date": today_str,
                 "slug": "weekly-roundup",
                 "title": pack.title,

@@ -42,7 +42,8 @@ jobs:
         run: |
           python scripts/collect.py --max-per-source 5
           python scripts/filter.py --limit 25
-          python scripts/generate_content.py --engine a --limit-a 3
+          python scripts/generate_content.py --track tech --limit-tech 3
+          python scripts/generate_content.py --track business --limit-business 2
 
       - name: Commit and sync vault changes
         run: |

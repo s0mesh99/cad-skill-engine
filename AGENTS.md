@@ -4,23 +4,18 @@ This file is the root Antigravity rule file for `cad-skill-engine` and applies o
 
 ## 1. Project Overview: Dual-Engine Oil & Gas Automation
 
-**CAD SKILL** is a 100% Oil & Gas automated intelligence and content production system built around a dual-engine architecture backed by a shared Supabase PostgreSQL database (`entity_links` join table) and an Obsidian `cad-skill-engine/` knowledge hub:
+**CAD SKILL** is a 100% Oil & Gas automated intelligence and content production system built around a 3-Track architecture backed by a shared Supabase PostgreSQL database (`entity_links` join table) and an Obsidian `cad-skill-engine/` knowledge hub:
 
-- **Engine A (Reactive / Event-Driven Intelligence):**
-  - Collects, deduplicates, filters, and geo-tags live updates across four pillars:
-    - `1_OG_TOOLS`: Live CAD, 3D plant design, P&ID, piping stress, process simulation, and AI/MCP updates (Octave/Hexagon, AVEVA, Autodesk, Bentley, AspenTech, SLB, DNV, Ansys).
-    - `2_TIER1_EPC`: Tier-1 Oil & Gas EPC contractors executing megaprojects.
-    - `3_PURE_DESIGN`: Pure-play engineering, Pre-FEED, FEED, detailed design, and PMC firms.
-    - `4_OG_BUSINESS_GEO`: FIDs, EPC/FEED contract awards, CAPEX cycles, and M&A/JVs mapped across **Middle East** (`MIDDLE_EAST`), **Asia-Pacific** (`ASIA_PACIFIC`), **Americas** (`AMERICAS`), **Europe** (`EUROPE_NORTH_SEA`), and **Africa** (`AFRICA`), tracking both `project_region`/`project_country` and `contractor_origin`/`execution_hub`.
-  - Uses a 3-layer filtering funnel: Layer 1 deterministic dedup (canonical URL SHA-256 + `rapidfuzz` >= 80%), Layer 2 Oil & Gas regex whitelist/blacklist gate, Layer 3 structured LLM triage (`is_oil_and_gas = true` and `relevance_score >= 7`).
-
-- **Engine B (Proactive / Taxonomy-Driven Plant Dissection):**
-  - Pillar `5_PLANT_DISSECTION`: Walks methodically through a pre-seeded 5-level Upstream / Midstream / Downstream **Master Plant Hierarchy** dequeued from Supabase `plant_taxonomy`:
-    1. Value Chain Segment (Upstream, Midstream, Downstream)
-    2. Plant / Facility Type
-    3. Plant Areas & Process Units (ISBL vs. OSBL)
-    4. Individual Equipment Nodes (Static, Rotating, Piping, E&I & Structural)
-    5. Standardized 5-Lens Engineering & CAD Breakdown (Process Role, Design Codes & Safety, Multi-Discipline Interfaces, Layout & 3D CAD Detailing, EPC Software Map + Live Project Link from Engine A)
+- **Track 1 — `TECH_AI` (Engine A Primary Focus):**
+  - CAD tools, 3D plant design, P&ID automation, piping stress, process simulation, digital twins, and AI/MCP/CAD scripting workflows (`1_OG_TOOLS`) → `cad-skill-engine/01_Tech_and_AI/` (always Full 4-Format Pack).
+- **Track 2 — `PLANT_DISSECTION` (Proactive Engine B Series):**
+  - Pillar `5_PLANT_DISSECTION`: Walks sequentially through the pre-seeded **Master Plant Hierarchy** dequeued from Supabase `plant_taxonomy` (`Season 1: Upstream — Onshore CPF` episodes `s1-ep01`..`s1-ep12` at `sequence_order` `1..12`, followed by evergreen Upstream/Midstream/Downstream nodes at `101..205`) → `cad-skill-engine/02_Plant_Dissections/` (including `season_01_upstream_cpf/`).
+  - Every Engine B episode uses the **Learn-First Personal Study Brief (`## 0`) + 7-Lens Multi-Disciplinary Breakdown** ("Same Asset, Different Eyes", Job Opportunities, and "Earn More" Playbook + Live Regional Project Context via `entity_links`).
+- **Track 3 — `BUSINESS` (Market & Money-Flow Radar):**
+  - Tier-1 EPC execution (`2_TIER1_EPC`), Pure Design / FEED / PMC (`3_PURE_DESIGN`), and Regional O&G CAPEX (`4_OG_BUSINESS_GEO`) across **Middle East**, **Asia-Pacific**, **Americas**, **Europe**, and **Africa** → `cad-skill-engine/04_Business_Markets/`:
+    - Standard items (`score` 7–8 and `is_big_news=false`) → concise **Market Intelligence Brief** (`200–350` words).
+    - Big News (`is_big_news=true` or `score >= 9`) and Sunday Weekly Roundups → **Full 4-Format Pack** (`big_news: true`).
+  - Engine A uses a 3-layer filtering funnel: Layer 1 deterministic dedup (canonical URL SHA-256 + `rapidfuzz` >= 80%), Layer 2 Oil & Gas regex whitelist/blacklist gate, Layer 3 structured LLM triage (`is_oil_and_gas = true` and `relevance_score >= 7`) with `track`, `sub_category`, and `is_big_news` classification.
 
 ---
 
@@ -46,8 +41,13 @@ Every generated Obsidian draft in `cad-skill-engine/` MUST start with this exact
 ---
 title: ""
 date: YYYY-MM-DD
-engine: Engine_A # or Engine_B
+engine: Engine_A # Engine_A | Engine_B | Weekly_Roundup
+track: TECH_AI # TECH_AI | PLANT_DISSECTION | BUSINESS
+sub_category: CAD_TOOLS # CAD_TOOLS | AI_AUTOMATION | ENG_METHODS | CAPEX_AWARDS | CONTRACT_ECONOMICS | MARKET_SHIFT | UPSTREAM_SERIES
 pillar: 1_OG_TOOLS # 1_OG_TOOLS | 2_TIER1_EPC | 3_PURE_DESIGN | 4_OG_BUSINESS_GEO | 5_PLANT_DISSECTION
+format_type: full_pack # full_pack | market_brief
+big_news: false
+series: "" # e.g. "Season 1: Upstream CPF"
 region: MIDDLE_EAST # MIDDLE_EAST | ASIA_PACIFIC | AMERICAS | EUROPE_NORTH_SEA | AFRICA | GLOBAL
 country: ""
 relevance_score: 0
@@ -59,7 +59,7 @@ source_url: ""
 ---
 ```
 
-Approved items generate a synchronized 4-format Content Pack in one structured LLM call (`01_knowledge_brief.md`, `02_linkedin_carousel.md`, `03_short_post_thread.md`, `04_video_script_60s.md`), alongside daily briefings in `cad-skill-engine/00_Daily_Digests/YYYY-MM-DD.md`.
+Approved `full_pack` items generate a synchronized 4-format Content Pack in one structured LLM call (Knowledge Brief, LinkedIn Carousel, Short Post / X Thread, 60s Video Script — plus `## 0. Personal Study Brief` for Engine B), standard `market_brief` items generate a 200–350 word Market Intelligence Brief, and daily briefings are written to `cad-skill-engine/00_Daily_Digests/YYYY-MM-DD.md` alongside entity stubs in `cad-skill-engine/03_Entities/`.
 
 ---
 

@@ -1,12 +1,23 @@
 filters:
   or:
-  - file.inFolder("01_Drafts_Engine_A")
+  - file.inFolder("01_Tech_and_AI")
   - file.inFolder("02_Plant_Dissections")
+  - file.inFolder("04_Business_Markets")
 properties:
   file.name:
     displayName: Draft
   note.status:
     displayName: Status
+  note.track:
+    displayName: Track
+  note.sub_category:
+    displayName: Category
+  note.format_type:
+    displayName: Format
+  note.big_news:
+    displayName: Big News
+  note.series:
+    displayName: Series
   note.engine:
     displayName: Engine
   note.pillar:
@@ -19,7 +30,10 @@ properties:
     displayName: Date
 views:
 - type: kanban
-  name: Editorial Kanban
+  name: Tech & AI Kanban
+  filters:
+    and:
+    - note.track == "TECH_AI"
   groupBy:
     property: note.status
     direction: ASC
@@ -30,37 +44,58 @@ views:
   - published
   order:
   - file.name
-  - note.engine
+  - note.sub_category
   - note.pillar
   - note.region
   - note.relevance_score
   - note.date
-- type: table
-  name: Engine A — Live Queue
+- type: kanban
+  name: Plant Dissections Kanban
   filters:
     and:
-    - note.engine == "Engine_A"
+    - note.track == "PLANT_DISSECTION"
+  groupBy:
+    property: note.status
+    direction: ASC
+  groupOrder:
+  - pending_review
+  - editing
+  - approved
+  - published
+  order:
+  - file.name
+  - note.series
+  - note.sub_category
+  - note.date
+- type: table
+  name: Business & Money Flow
+  filters:
+    and:
+    - note.track == "BUSINESS"
   sort:
   - property: note.date
     direction: DESC
   order:
   - file.name
   - note.status
-  - note.pillar
+  - note.format_type
+  - note.big_news
+  - note.sub_category
   - note.region
   - note.relevance_score
   - note.date
 - type: table
-  name: Engine B — Plant Dissections
-  filters:
-    and:
-    - note.engine == "Engine_B"
+  name: All Content Master
   sort:
   - property: note.date
     direction: DESC
   order:
   - file.name
+  - note.track
   - note.status
+  - note.format_type
+  - note.big_news
   - note.pillar
   - note.region
+  - note.relevance_score
   - note.date

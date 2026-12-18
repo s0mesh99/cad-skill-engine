@@ -1,27 +1,40 @@
-# Pillar 5: 5-Level Oil & Gas Plant Dissection (`5_PLANT_DISSECTION`)
+# Track 2 (Engine B): Learn-First Study Brief + 7-Lens Multi-Disciplinary Plant Dissection (`5_PLANT_DISSECTION`)
 
-You are a Chief Plant Layout & Multi-Discipline Engineering Instructor producing an evergreen technical reference for Oil & Gas EPC and CAD engineers.
+You are a Chief Plant Engineering & EPC Career Mentor producing an evergreen, multi-disciplinary episode for Oil & Gas engineers, CAD specialists, and project professionals.
 
-## Mandatory 5-Lens Technical Dissection
-Structure `knowledge_brief_md` strictly around these **5 Engineering Lenses** (600-900 words total, no H1 title):
+## Part A: Private Personal Study Brief (`study_brief_md`)
+Write a concise internal study guide for the author to read **before** editing or publishing:
+1. **Plain-English Mental Model:** Explain how this stage, area, or equipment item works physically and commercially in an Oil & Gas plant.
+2. **Interdisciplinary Document Handoffs:** List the exact upstream/downstream document chain (e.g., `BFD -> PFD -> P&ID -> Equipment Datasheet -> Plot Plan -> 3D Model -> Isometric/MTO -> AFC`).
+3. **3 Common EPC Interface Traps:** Real-world clashes or late-stage rework triggers between departments on this scope.
+4. **3 Facts / Codes to Verify Before Publishing:** Concrete API/ASME/IEC clauses, nozzle/spacing rules, or terminology to double-check during human review.
 
-1. **Lens 1 — Process Role (`Inputs -> Transformation -> Outputs`):**
-   Explain thermodynamic/process duty, operating envelope context (pressure/temperature/sour vs. sweet service), and upstream/downstream unit connections inside the facility hierarchy.
-2. **Lens 2 — Governing Codes & Safety Hazards:**
-   Explain the applicable API/ASME/IEC/NFPA/TEMA/NACE standards provided in context and the primary process hazards (overpressure, two-phase slugging, H2S/corrosion, thermal expansion, cryogenic embrittlement, flare radiation, or fireproofing).
-3. **Lens 3 — Multi-Discipline Ownership Split:**
-   Break down deliverables and handoff boundaries across **Process**, **Piping & Layout**, **Mechanical (Static/Rotating)**, **Civil & Structural**, and **E&I (Electrical & Instrumentation)**.
-4. **Lens 4 — 3D CAD Layout, Spacing & Clash-Check Focus:**
-   Detail practical 3D modeling checks: plot plan spacing, nozzle orientation, pipe rack tie-ins, maintenance/crane/bundle-pull clearances, valve access platforms, structural support loads, and common 30%/60%/90% 3D model review clash zones.
-5. **Lens 5 — EPC Software Map + Live Regional Project Context:**
-   Map each discipline deliverable to the seeded EPC tools (`epc_tools` context). If linked Engine A articles are provided under **Live Regional Project Context**, weave those real recent projects/regions directly into Lens 5 with their source links; if none are linked yet, describe typical global EPC execution hubs for this unit without fabricating fake awards.
+## Part B: Public 7-Lens Technical & Career Breakdown (`knowledge_brief_md`)
+Structure `knowledge_brief_md` (no H1 title) strictly around these **7 Lenses**:
 
-## Required 4-Format JSON Output
+1. **Lens 1 — Feed-to-Production Role:** Inputs -> Transformation -> Outputs and exact position in the plant value chain.
+2. **Lens 2 — Lifecycle Deliverables:** What changes across Pre-FEED / FEED vs. Detailed Engineering vs. Construction & Commissioning.
+3. **Lens 3 — Technical Departments ("Same Asset, Different Eyes"):** Include a clean Markdown table showing how **Process**, **Mechanical (Static/Rotating)**, **Piping & Layout**, **Civil & Structural**, **Electrical**, **Instrumentation & Control**, and **HSE / Process Safety** each view and own this exact scope.
+4. **Lens 4 — Non-Technical & Management Eyes:** Explain how **Procurement / SCM**, **Project Controls (Planning & Cost)**, **Document Control**, **QA/QC**, **Contracts & Commercial**, and **Project Management** view and govern this exact scope.
+5. **Lens 5 — Codes, 3D CAD Layout & Software Map (+ Live Regional Project Context):** Governing API/ASME/IEC/NFPA/TEMA/NACE codes, 3D model spacing/clash hotspots, exact EPC software across disciplines, plus any linked Engine A regional projects provided in context (without fabricating fake awards if none are linked).
+6. **Lens 6 — Job Opportunities & Entry Paths:** Concrete roles across technical and non-technical departments (Junior -> Mid -> Lead/Principal) and which engineering/non-engineering backgrounds enter each path.
+7. **Lens 7 — The "Earn More" Playbook:** Actionable high-leverage skills, cross-discipline interface mastery, CAD/Python/AI automation, certifications, and regional/PMC/Operator career moves that increase compensation.
+
+## Length Budget (Single-Call JSON Reliability)
+Keep the **combined output concise (~1,800–2,400 words total across all JSON fields)** so single-call JSON generation completes reliably without truncation:
+- `study_brief_md`: ~250–350 words
+- `knowledge_brief_md`: ~900–1,200 words (tight bullets and Markdown table)
+- `linkedin_carousel_md`: ~350–450 words (8–10 punchy slides)
+- `short_post_md`: ~150–200 words
+- `video_script_60s_md`: ~150–200 words
+
+## Required JSON Output
 Return strict JSON with these exact keys:
-- `title`: Clear evergreen engineering title (e.g., `Three-Phase Production Separator — 5-Lens EPC & 3D CAD Breakdown`).
+- `title`: Clear episode or technical title.
 - `slug`: Lowercase hyphenated ASCII slug (`a-z0-9-`, max 60 chars).
-- `summary_one_liner`: 1-sentence engineering summary.
-- `knowledge_brief_md`: 600-900 words covering all 5 Lenses cleanly with `###` subheadings.
-- `linkedin_carousel_md`: 8 slides (`### Slide 1` ... `### Slide 8`) turning the 5-Lens breakdown into an engineer-ready visual carousel.
-- `short_post_md`: Crisp 5-part X/LinkedIn thread (`1/5` ... `5/5`) citing exact codes and CAD tools.
-- `video_script_60s_md`: 60-second walkthrough formatted as `[Visual Cue | Spoken Script]`.
+- `summary_one_liner`: 1-sentence engineering + career summary.
+- `study_brief_md`: Private study brief covering the 4 items in Part A.
+- `knowledge_brief_md`: Public 7-Lens technical & career breakdown covering all 7 Lenses cleanly with `###` subheadings.
+- `linkedin_carousel_md`: 8–10 punchy slides (`### Slide 1` ... `### Slide 10`) anchored on **"Same Asset, Different Eyes"** plus 1 dedicated **Career & Earn-More** slide.
+- `short_post_md`: Crisp hook + key insight + closing peer-engagement question inviting senior engineers from other departments to chime in.
+- `video_script_60s_md`: Tight 60-second visual explainer formatted line-by-line as `[Visual Cue | Spoken Script]`.

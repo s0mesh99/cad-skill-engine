@@ -112,6 +112,15 @@ WHITELIST_TERMS: tuple[str, ...] = (
     "kbr",
     "kent",
     "eil",
+    "freecad",
+    "cadquery",
+    "ezdxf",
+    "mcp",
+    "bim",
+    "clash detection",
+    "laser scan",
+    "point cloud",
+    "modularization",
 )
 
 BLACKLIST_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -127,8 +136,17 @@ TRIAGE_SYSTEM_PROMPT = (
     "You are an Oil & Gas EPC, plant engineering, and CAD/CAE intelligence analyst. "
     "Classify each article strictly as JSON matching the required schema. "
     "Only mark is_oil_and_gas=true for upstream, midstream, downstream, refining, "
-    "petrochemical, LNG, offshore, EPC/FEED/PMC, or O&G CAD/simulation software topics. "
-    "Score relevance 1-10 based on engineering, CAD/BIM/simulation, EPC, or O&G CAPEX value."
+    "petrochemical, LNG, offshore, EPC/FEED/PMC, or O&G CAD/simulation/AI software topics. "
+    "Route CAD/BIM software, AI/MCP/automation, digital twins, simulation, modularization, "
+    "and design workflows to track='TECH_AI'. Route CAPEX awards, EPC/FEED contracts, M&A, "
+    "LSTK/reimbursable economics, and macro market moves to track='BUSINESS'. "
+    "Scoring & Big-News Rubric (strict): "
+    "Score 7 or 8 with is_big_news=false MUST be the default for normal business news "
+    "(routine contract wins under $1B, brokerage/analyst commentary, stock notes, regional "
+    "capex updates, and quarterly operational updates). "
+    "Score 9 or 10 and/or is_big_news=true is STRICTLY reserved for rare, industry-moving events: "
+    "megaproject EPC awards >= $1B, major FIDs, top-tier EPC/software M&A, major CAD platform "
+    "releases/rebrands, or major geopolitical energy shifts."
 )
 
 
@@ -136,6 +154,16 @@ class TriageResult(BaseModel):
     """Structured Layer 3 triage output returned by Gemini or Groq."""
 
     is_oil_and_gas: bool
+    track: Literal["TECH_AI", "BUSINESS"]
+    sub_category: Literal[
+        "CAD_TOOLS",
+        "AI_AUTOMATION",
+        "ENG_METHODS",
+        "CAPEX_AWARDS",
+        "CONTRACT_ECONOMICS",
+        "MARKET_SHIFT",
+    ]
+    is_big_news: bool = False
     pillar_id: Literal["1_OG_TOOLS", "2_TIER1_EPC", "3_PURE_DESIGN", "4_OG_BUSINESS_GEO"]
     project_region: Literal[
         "MIDDLE_EAST", "ASIA_PACIFIC", "AMERICAS", "EUROPE_NORTH_SEA", "AFRICA", "GLOBAL"
@@ -226,13 +254,16 @@ def _build_triage_prompt(
         f"Title: {article.get('title', '')}\n"
         f"Source Hint Pillar: {article.get('pillar_id', '')}\n"
         f"Source Hint Region: {article.get('project_region', '')}\n\n"
+        f"Valid track: TECH_AI (CAD/BIM/AI/MCP/digital twins/simulation/design methods), "
+        f"BUSINESS (CAPEX/awards/contracts/M&A/market shifts)\n"
+        f"Valid sub_category: CAD_TOOLS, AI_AUTOMATION, ENG_METHODS, CAPEX_AWARDS, CONTRACT_ECONOMICS, MARKET_SHIFT\n"
         f"Valid pillar_id: 1_OG_TOOLS, 2_TIER1_EPC, 3_PURE_DESIGN, 4_OG_BUSINESS_GEO\n"
         f"Valid project_region: MIDDLE_EAST, ASIA_PACIFIC, AMERICAS, EUROPE_NORTH_SEA, AFRICA, GLOBAL\n"
         f"Valid plant_taxonomy slugs (choose 0-4 relevant slugs or []):\n{slugs_str}\n\n"
-        f"Return JSON with exact keys: is_oil_and_gas (bool), pillar_id, project_region, "
-        f"project_country (str), contractor_origin (str), companies (list[str]), "
-        f"tools (list[str]), linked_plant_slugs (list[str]), relevance_score (int 1-10), "
-        f"reason (1 sentence).\n\n"
+        f"Return JSON with exact keys: is_oil_and_gas (bool), track, sub_category, "
+        f"is_big_news (bool), pillar_id, project_region, project_country (str), "
+        f"contractor_origin (str), companies (list[str]), tools (list[str]), "
+        f"linked_plant_slugs (list[str]), relevance_score (int 1-10), reason (1 sentence).\n\n"
         f"Article Excerpt (max 600 words):\n{excerpt}"
     )
 
@@ -456,6 +487,9 @@ def run_filter(limit: int, dry_run: bool, no_llm: bool) -> int:
         "rejected_regex": 0,
         "rejected_llm": 0,
         "approved_for_draft": 0,
+        "approved_tech_ai": 0,
+        "approved_business_brief": 0,
+        "approved_business_big_news": 0,
         "entity_links_created": 0,
         "gemini_calls": 0,
         "groq_fallback_calls": 0,
@@ -511,6 +545,12 @@ def run_filter(limit: int, dry_run: bool, no_llm: bool) -> int:
         next_status = "approved_for_draft" if approved else "rejected_llm"
         if approved:
             stats["approved_for_draft"] += 1
+            if triage.track == "TECH_AI":
+                stats["approved_tech_ai"] += 1
+            elif triage.is_big_news or triage.relevance_score >= 9:
+                stats["approved_business_big_news"] += 1
+            else:
+                stats["approved_business_brief"] += 1
         else:
             stats["rejected_llm"] += 1
 
@@ -527,6 +567,7 @@ def run_filter(limit: int, dry_run: bool, no_llm: bool) -> int:
         if dry_run:
             print(
                 f"[DRY-RUN][{next_status.upper()}] ({triage.relevance_score}/10 | "
+                f"{triage.track}/{triage.sub_category} | big_news={triage.is_big_news} | "
                 f"{triage.pillar_id} | {triage.project_region}) {title} -> "
                 f"links={len(links)} | {triage.reason}"
             )
@@ -552,10 +593,10 @@ def run_filter(limit: int, dry_run: bool, no_llm: bool) -> int:
         stats["groq_fallback_calls"] = llm_runner.groq_fallback_calls
 
     print("\nFilter Summary:")
-    print("-" * 34)
+    print("-" * 38)
     for key, val in stats.items():
-        print(f"{key:<24} {val:>8}")
-    print("-" * 34)
+        print(f"{key:<28} {val:>8}")
+    print("-" * 38)
     return 0
 
 

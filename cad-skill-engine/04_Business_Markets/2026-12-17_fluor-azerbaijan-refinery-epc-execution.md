@@ -3,7 +3,12 @@ title: 'EPC Execution Profile: Fluor''s Downstream Strategy and Brownfield Engin
   in Azerbaijan'
 date: '2026-12-17'
 engine: Engine_A
+track: BUSINESS
+sub_category: CAPEX_AWARDS
 pillar: 2_TIER1_EPC
+format_type: full_pack
+big_news: false
+series: ''
 region: GLOBAL
 country: Azerbaijan
 relevance_score: 8

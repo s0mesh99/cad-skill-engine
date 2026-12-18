@@ -152,7 +152,6 @@ def load_and_validate_taxonomy(csv_path: Path = TAXONOMY_CSV_PATH) -> list[dict[
                 "governing_codes": _split_pipe_list(row["governing_codes"]),
                 "epc_tools": _split_pipe_list(row["epc_tools"]),
                 "sequence_order": seq,
-                "status": "queued",
             }
         )
 
@@ -210,6 +209,51 @@ def seed_tools(client: Client) -> int:
 def seed_plant_taxonomy(client: Client) -> int:
     """Upsert plant_taxonomy level-by-level (1 -> 2 -> 3 -> 4), resolving parent_id UUIDs."""
     rows = load_and_validate_taxonomy()
+
+    # Guard against UNIQUE(sequence_order) collisions when re-sequencing existing nodes
+    existing_rows = (
+        client.table("plant_taxonomy")
+        .select(
+            "slug, parent_id, level, segment, node_name, "
+            "governing_codes, epc_tools, sequence_order"
+        )
+        .execute()
+        .data
+        or []
+    )
+    target_seq_by_slug = {item["slug"]: item["sequence_order"] for item in rows}
+    target_seqs = set(target_seq_by_slug.values())
+    has_conflict = any(
+        (
+            r.get("sequence_order") in target_seqs
+            and target_seq_by_slug.get(r.get("slug", "")) != r.get("sequence_order")
+        )
+        for r in existing_rows
+    )
+    if has_conflict:
+        shift_payload = [
+            {
+                "slug": r["slug"],
+                "parent_id": r.get("parent_id"),
+                "level": r["level"],
+                "segment": r["segment"],
+                "node_name": r["node_name"],
+                "governing_codes": r.get("governing_codes") or [],
+                "epc_tools": r.get("epc_tools") or [],
+                "sequence_order": (
+                    int(r["sequence_order"]) + 100_000
+                    if int(r["sequence_order"]) < 100_000
+                    else int(r["sequence_order"])
+                ),
+            }
+            for r in existing_rows
+        ]
+        client.table("plant_taxonomy").upsert(shift_payload, on_conflict="slug").execute()
+        print(
+            f"[INFO] Temporarily shifted {len(shift_payload)} existing plant_taxonomy "
+            "sequence_order values by +100000 to avoid UNIQUE collisions."
+        )
+
     slug_to_id: dict[str, str] = {}
     total_seeded = 0
 
@@ -223,6 +267,7 @@ def seed_plant_taxonomy(client: Client) -> int:
                 raise RuntimeError(
                     f"Failed to resolve parent_id UUID for parent_slug '{parent_slug}'."
                 )
+            # Omit "status" so new rows use DB DEFAULT 'queued' and existing rows keep their status
             payload.append(
                 {
                     "slug": item["slug"],
@@ -233,7 +278,6 @@ def seed_plant_taxonomy(client: Client) -> int:
                     "governing_codes": item["governing_codes"],
                     "epc_tools": item["epc_tools"],
                     "sequence_order": item["sequence_order"],
-                    "status": item["status"],
                 }
             )
 

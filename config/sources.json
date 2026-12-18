@@ -222,5 +222,37 @@
     "region": "GLOBAL",
     "fetch_method": "gnews",
     "active": true
+  },
+  {
+    "name": "FreeCAD News RSS",
+    "feed_url": "https://blog.freecad.org/feed/",
+    "pillar_id": "1_OG_TOOLS",
+    "region": "GLOBAL",
+    "fetch_method": "rss",
+    "active": true
+  },
+  {
+    "name": "AEC Magazine CAD & AI RSS",
+    "feed_url": "https://aecmag.com/feed/",
+    "pillar_id": "1_OG_TOOLS",
+    "region": "GLOBAL",
+    "fetch_method": "rss",
+    "active": true
+  },
+  {
+    "name": "Google News: SPE JPT Technical Engineering & AI",
+    "feed_url": "https://news.google.com/rss/search?q=site:jpt.spe.org+AND+(AI+OR+design+OR+facility+OR+digital+OR+automation+OR+subsea)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "1_OG_TOOLS",
+    "region": "GLOBAL",
+    "fetch_method": "gnews",
+    "active": true
+  },
+  {
+    "name": "Google News: Oil & Gas AI Agents, P&ID Automation & CAD Scripting",
+    "feed_url": "https://news.google.com/rss/search?q=(%22AI+agent%22+OR+%22generative+AI%22+OR+%22P%26ID%22+OR+%22CAD+automation%22+OR+%22digital+twin%22)+AND+(EPC+OR+refinery+OR+offshore+OR+petrochemical+OR+piping+OR+engineering)+when:14d&hl=en-US&gl=US&ceid=US:en",
+    "pillar_id": "1_OG_TOOLS",
+    "region": "GLOBAL",
+    "fetch_method": "gnews",
+    "active": true
   }
 ]
